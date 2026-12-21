@@ -1,0 +1,7 @@
+numpy==1.19.5
+scikit-image==0.17.2
+pyspark==2.4.4
+Django==3.0.8
+Pillow==8.4.0
+matplotlib==3.3.4
+wordcloud==1.8.1

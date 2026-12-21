@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.log
+db.sqlite3
+staticfiles/
+.DS_Store
+Thumbs.db

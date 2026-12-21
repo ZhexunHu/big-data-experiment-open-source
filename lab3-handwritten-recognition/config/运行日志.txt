@@ -1,0 +1,26 @@
+实验三 运行日志（实测摘录）
+==================================================
+## 1) 训练（Spark 集群）
+load hdfs data ...
+train = 11250, test = 3750
+model train start at: 2026-11-11 2x:xx
+model saved at: /home/hadoop/chn/model3
+测试集准确率：3136 / 3750 = 83.63%
+
+## 2) 命令行预测（随机 5 张）
+本次随机种子: 7 （可复现）
+模型已从 HDFS 加载: /home/hadoop/chn/model3
+图片                    模型预测    真实    结果
+Locate{40,3,5}.jpg        四        四     √
+Locate{23,4,6}.jpg        五        五     √
+Locate{48,10,13}.jpg      万        万     √
+Locate{73,1,9}.jpg        八        八     √
+Locate{13,2,6}.jpg        五        五     √
+本次 5 张里识别正确 5 张（正式测试集：3136/3750 = 83.63%）
+
+## 3) Web 应用接口自测（随机 5 张）
+Locate{3,6,5}.jpg     预测 四  真实 四  √
+Locate{70,3,14}.jpg   预测 万  真实 万  √
+Locate{72,6,6}.jpg    预测 五  真实 五  √
+Locate{11,10,6}.jpg   预测 五  真实 五  √
+本次命中 4 / 4

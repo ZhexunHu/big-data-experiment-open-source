@@ -1,0 +1,19 @@
+实验四 HBase 电商数据库实践 —— 实测输出
+================================================
+create 'huawei_phones',{NAME => 'base_info', VERSIONS =>2},{NAME => 'sale_info', VERSIONS =>10}
+describe 结果：base_info VERSIONS=2；sale_info VERSIONS=10
+count：2 row(s)
+
+put 'huawei_phones','001','base_info:name','mate50'
+put 'huawei_phones','001','sale_info:price','4999'
+put 'huawei_phones','002','base_info:name','p50'
+put 'huawei_phones','002','sale_info:price','4488'
+put 'huawei_phones','002','sale_info:price','3758'      # 改价
+
+get 'huawei_phones','002',{COLUMN=>'sale_info:price',VERSIONS=>2}
+  sale_info:price  timestamp=...436, value=3758     <- 新价
+  sale_info:price  timestamp=...413, value=4488     <- 旧价（仍保留）
+
+scan 'huawei_phones'
+  001 -> name=mate50, price=4999
+  002 -> name=p50,   price=3758（scan 默认只显示最新版本）

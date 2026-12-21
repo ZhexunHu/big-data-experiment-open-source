@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>demo shot</title>
+<style>
+  html,body{margin:0;padding:0;background:#fff}
+  iframe{width:1500px;height:950px;border:0;display:block}
+</style>
+</head>
+<body>
+<iframe id="f" src="/"></iframe>
+<script>
+const f = document.getElementById('f');
+f.onload = function () {
+  try {
+    const w = f.contentWindow, d = f.contentDocument;
+    const c = d.getElementById('canvas');
+    const ctx = c.getContext('2d');
+    // 白底
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, c.width, c.height);
+    // 写一个「一」
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 30;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(140, 250);
+    ctx.lineTo(360, 250);
+    ctx.stroke();
+    // 画一条横折，让字形更像「五」的上半部分
+    ctx.lineWidth = 22;
+    ctx.beginPath();
+    ctx.moveTo(150, 330);
+    ctx.lineTo(350, 330);
+    ctx.stroke();
+    setTimeout(function () { w.shibie(); }, 300);
+  } catch (e) {
+    document.title = 'ERR ' + e;
+  }
+};
+</script>
+</body>
+</html>

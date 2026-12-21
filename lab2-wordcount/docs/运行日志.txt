@@ -1,0 +1,30 @@
+实验二 运行日志（实测）
+==================================================
+[hadoop@master Ex2_WordCount]$ PYSPARK_PYTHON=/usr/bin/python3 spark-submit \
+    --name 20243194_WordCount --master spark://master:7077 \
+    --driver-memory 700m --executor-memory 600m WordCount_demo.py
+
+Building prefix dict from the default dictionary ... 0.76 s
+========== Top20 高频词 ==========
+ 1. 身高	2627
+ 2. 家庭	2018
+ 3. 父母	2002
+ 4. 性格	1882
+ 5. 男生	1640
+ 6. 朋友	1618
+ 7. 条件	1568
+ 8. 学历	1445
+ 9. 女生	1380
+10. 感情	1301
+11. 未来	1160
+12. 体重	1155
+13. 年龄	1099
+14. 时间	1039
+15. 本科	1026
+16. 结婚	1022
+17. 爱好	995
+18. 努力	982
+19. 长相	974
+20. 恋爱	952
+
+（分布式与单机结果一致；Spark UI http://master:8080 的 Completed Applications 可见 20243194_WordCount）
