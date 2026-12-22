@@ -1,0 +1,4 @@
+# 追加到 /usr/local/hadoop/etc/hadoop/hadoop-env.sh 末尾
+# 作用：start-all.sh 通过 SSH 到 slave01 启动守护进程时，非交互式 shell 不会加载 ~/.bashrc，
+#      只有写在这里的 JAVA_HOME 才会随目录分发到从节点并被读取。
+export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk

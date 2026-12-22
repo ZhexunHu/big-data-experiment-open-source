@@ -1,0 +1,7 @@
+# 追加到两台机器 hadoop 用户的 ~/.bashrc 末尾（JAVA_HOME 各行已在 3.4 步配置）
+export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk
+export HADOOP_HOME=/usr/local/hadoop
+export SPARK_HOME=/usr/local/spark
+export PYTHONPATH=$SPARK_HOME/python:$SPARK_HOME/python/lib/py4j-0.10.7-src.zip:$PYTHONPATH
+export PYSPARK_PYTHON=python3
+export PATH=$HADOOP_HOME/bin:$SPARK_HOME/bin:$PATH
